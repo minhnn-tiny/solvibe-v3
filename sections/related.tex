@@ -1,0 +1,11 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Test oracles and code evaluation.}
+Barr et al.~\cite{barr} describe the difficulty of deciding whether an observed behavior is correct and the role of informal knowledge in making that decision. EvalPlus demonstrates how augmenting test inputs can reveal errors in generated programs that earlier suites missed~\cite{evalplus}. Here the generated artifact under examination is itself an assertion. We vary the observation supplied to it and separately check its compatibility with a real project. The eventual coding tasks share the repository context of SWE-bench~\cite{swebench}, with the added need to reconstruct ordinary behavior from an implementation implicated in an audit finding.
+
+\paragraph{Evidence for reported defects.}
+PoCo translates auditors' descriptions into executable demonstrations with an agent that uses execution tools~\cite{poco}. SmartPoC combines report-guided generation with differential verification~\cite{smartpoc}. Neuroforger uses formalized properties, type checking, and execution to validate witnesses~\cite{neuroforger}. These approaches give concrete ways to test a claim. Our prospective study asks when an independent adjudicator can link the submitted evidence to both the reported defect and its stated consequence. This includes the possibility that the record cannot support a judgment.
+
+\paragraph{Smart contract benchmarks.}
+EVMbench evaluates detection, patching, and exploitation using curated vulnerabilities, with tests and blockchain state contributing to grading~\cite{evmbench}. CyberChainBench uses historical blockchain states and evaluates repairs on a subset through replay of attacks and legitimate transactions~\cite{cyberchain}. Our present unit is an audit finding for which we seek a reviewable functional specification. A proportion of findings with approved tests cannot be compared directly with a proportion of successful repairs or reproduced incidents.

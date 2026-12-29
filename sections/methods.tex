@@ -1,0 +1,40 @@
+\section{Constructing Tasks and Functional Tests}
+\label{sec:methods}
+
+\subsection{From a finding to an executable comparison}
+
+We began with 181 audit findings. We used ten in a pilot and processed the remaining 171 in a separate series. Each finding has a permanent, read-only checkout. We verify the commit, source tree, and target file hash before deriving working copies. We check the report against the code it identifies and record the supporting location. A citation to a declaration alone may leave the relevant implementation uncertain. We retain such cases in the roster and withhold unsupported behavior from the specification.
+
+The next question is whether the surrounding project can still execute when the target behavior is absent. For the main series, we constructed a comparison in a separate copy by removing the identified body while preserving the surrounding interfaces. For modifiers, a pass-through version allowed the wrapped operation to execute. Where initialization still invoked removed behavior, we recorded the failed attempt and evaluated a revised comparison separately.
+
+We required evidence of a build and a local execution. Examples include an existing project test, an initialization check, and a getter call. What this establishes depends on the executed path. A getter can establish that the modified contract deploys and exposes configuration even when the operation of interest is unreachable. Such a comparison cannot by itself serve as a negative control for a security claim. That use would require demonstrating that the relevant conditions remain comparable.
+
+\subsection{Writing the requirement}
+
+We extracted ordinary behavior attributable to the implementation identified in the finding. The specification describes the actor, initial state, inputs, observable changes, and required responses to invalid inputs where supported. A single requirement can span several calls. We require exact signatures only when the interface is part of the obligation. We withhold disputed behavior when the available evidence cannot resolve a conflict between the code and its documentation.
+
+Two authors received the same masked description of the supported behavior. They received no implementation bodies, finding narrative, previous drafts, or hidden grading material. We requested Claude Fable 5.2 and GPT-6.3 Astra at \texttt{xhigh} reasoning effort through direct API calls. Each assignment used a fresh request without tools or workspace access. We distinguish the requested effort from what the provider reported. For example, Anthropic did not report the effective effort for the final pilot follow-up.
+
+After drafting independently, each provider reviewed the masked pair once. Two affirmative votes allowed a fresh GPT-6.3 Astra session to consolidate the wording or withhold approval. In the main series, disagreements went to a fresh selector who could choose one draft unchanged or decline both. We assigned odd sample numbers to OpenAI and even numbers to Anthropic. The pilot included a human selection and separate follow-ups for incomplete cases. We retained the original attempts. Human review addressed the released wording. That wording will form the main content of a separate implementation prompt.
+
+\subsection{Separating assertions from project execution}
+
+We checked existing tests for coverage before requesting new assertions. For uncovered behavior, we assigned both providers the approved requirement and the same masked Solidity interface for inputs and observations. The agent wrote the assertion logic. The evaluator supplied the fixture that sets up state, invokes the target, and returns observations. This division lets us vary an observation without modifying the project and then exercise the same assertions on actual executions.
+
+For the main series we used Claude Code with Claude Opus 5.5 and Codex CLI with GPT-6.2 Astra, requesting medium effort. Each agent had local tools in a private workspace without access to the original solution. We allowed one assignment per provider and sample requiring new checks, with at most eight requests, 8,192 output tokens and 64 KiB of serialized input per request, and 600 seconds per assignment. The protocol allowed no automatic retry or model switch. We kept setup checks separate from assignments.
+
+\paragraph{Can the assertion distinguish an error?}
+The evaluator supplied an allowed observation and a controlled error. For example, a caller with 25 shares already pending requests another 75. The total should become 100. The check must accept 100 and reject 75, the latter representing replacement of the prior amount. We changed the value presented to the assertion while leaving the contract unchanged. A setup failure provides no evidence that the assertion detected the error. These controls measure sensitivity to the specified observations. They provide no mutation score for implementations.
+
+\paragraph{Can the check run on the project?}
+In an isolated offline copy, the evaluator compiled the workflow, exercised the pinned project, and applied the candidate assertions to its observations. For the redemption example this requires establishing the prior request and reading the resulting state. Merely importing the project in a synthetic test would miss an error in how the fixture creates that state. Execution records bind the revision, requirement, assertion, fixture, compiler, command, and result. Corrections to evaluator inputs retain the original outcomes. For example, after discovering that a price and an amount were interchanged in a control, we evaluated both unchanged candidates again with the corrected inputs.
+
+\subsection{Selection and human review}
+
+A suite needs independent support for its expected outcomes as well as both kinds of validation. We trace the observations promised by a requirement to the initial state, calls, and assertions. An AI lead reviews each version once and records reasons. The selection rule favors validated existing checks and uses new checks to fill gaps. For equivalent coverage, ties favor fewer additional dependencies, then fewer source bytes, then the first anonymous identifier in alphabetical order. Complementary checks require joint validation before selection. Unresolved expectations leave the suite pending.
+
+The pilot initially exposed individual candidates for review. Under the revised procedure, a human reviews one proposed final suite per finding. The reviewer can accept or edit the AI assessment and record insufficient evidence. We preserve the draft and human decision separately. Approval applies to that artifact alone, including when another sample reuses the same check. Before grading, the approved suite must be frozen and mapped to every required observation.
+
+\subsection{Use of AI tools}
+
+In addition to the model assignments described above, AI assistance supported preparation of behavior descriptions, evaluator fixtures, and proposed review decisions. We distinguish the human review of the resulting artifacts from the checks performed by software. OpenAI Codex assisted with the analysis scripts, the figure, and drafting this manuscript. The aggregation procedure checked the artifact identities, requirement hashes, and recorded approvals against the construction registers. We used the resulting counts for the numerical summaries. These checks can detect inconsistent links between records but cannot certify the underlying behavioral judgments.

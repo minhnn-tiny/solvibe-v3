@@ -1,0 +1,19 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Two coding agents wrote checks for a Solidity contract that collects winnings on a set of tickets. Both checks ran successfully on the original project. We then supplied a synthetic observation. The expected winnings were 12 units, but the recorded collection was 13. One check rejected the discrepancy. The other accepted it. Running the checks on the original project alone would have concealed this difference.
+
+This functional example illustrates a limit of execution evidence. It tells us nothing about how often security tests err. Consider what a successful execution would mean if the submitted test were a candidate \emph{proof of vulnerability} (PoV). A runner may report success precisely because the test observes a violation. Even then, the assertion might establish only that a quantity changed. To verify a reported loss, for example, an evaluator must establish whose balance changed, what change the operation permitted, and whether the reported defect accounts for the difference under the stated conditions. The assertion itself is part of the evidence under review.
+
+We study how to assess coding agents that implement and repair Solidity software. An audit finding identifies a concrete implementation, an ordinary feature worth preserving, and a claim about a defect. These three elements serve different purposes. The implementation gives us a project in which to exercise the feature. The intended behavior constrains acceptable solutions. The reported defect defines a claim that requires independent assessment. Treating the original implementation as a complete specification would risk rewarding the very behavior a repair should change.
+
+We present Solvibe, a benchmark under construction that separates these sources of evidence. Its central research question is whether an agent's candidate PoV faithfully demonstrates the reported defect and consequence on the specified revision. We first need to establish how often independent evidence can answer that question. Otherwise a low error count could reflect a shortage of assessable claims.
+
+This paper reports how we reconstructed tasks from historical findings, translated their ordinary behavior into specifications, and evaluated candidate functional checks. We examine the distinction between detecting erroneous observations and running against the original project. We also specify the evidence needed for independent PoV verification and for subsequent comparisons of generation and repair. The measurements in this paper concern benchmark construction. The accuracy of PoV judgments and the relative capabilities of coding agents remain open empirical questions.
+
+We address three questions about construction in this snapshot.
+\begin{description}
+\item[RQ1] Which findings yield an approved behavioral requirement and functional suite?
+\item[RQ2] When do controlled observations and project execution disagree about an agent's check?
+\item[RQ3] How does the mix of projects and findings change through selection?
+\end{description}

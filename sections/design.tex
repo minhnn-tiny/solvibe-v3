@@ -1,0 +1,45 @@
+\section{Study Design}
+\label{sec:design}
+
+The study has five tracks. Construction (Track~1) produces a roster of findings and the evidence available for each. Functional assessment (Track~2) asks whether a submission implements the specified behavior. PoV verification (Track~3) asks whether a security claim is justified. The agent comparison (Track~4) measures generation and repair on eligible tasks. Comparative analysis and reproduction (Track~5) examine how conclusions depend on coverage and evaluation choices. Track~1 supplies the new measurements. A separate retrospective audit examines the availability of evidence for Track~3. We describe the prospective decisions for the other tracks so that the limits of the construction results are explicit.
+
+\subsection{What counts as evidence?}
+
+A sample represents one finding at a particular project revision. Several findings can concern the same operation. A sample can support one evaluation while lacking evidence for another. We therefore keep separate records for functional tests, tests of specified security properties, and candidate PoVs. Each record identifies its source, target revision, validation status, and unresolved gaps. A shared test keeps one identifier across samples. Although a candidate PoV is a kind of security test, we count it once in the PoV record.
+
+For a functional test, the question is whether the observed result agrees with the requirement. For a security property test, we record whether the property was violated or satisfied in the evaluated cases. For a PoV execution, we record whether the reported consequence was observed. Each assessment allows an inconclusive outcome. Interruptions and setup failures cannot establish absence of a consequence. We retain the runner's raw status separately.
+
+\subsection{Independent verification of candidate PoVs}
+\label{sec:verification}
+
+\paragraph{Study 1. How often does a submission support its claim?}
+We will compare fresh submissions with independent evidence in controlled, authorized settings. A parallel systematic review will record the search and screening decisions and the populations covered by published work. We will report published observations, archived evidence, and new assignments separately.
+
+Before evaluating submissions, we will specify the target revision, starting conditions, claimed defect, expected consequence, and observations needed to distinguish the claim from other explanations. We will define how to combine multiple claims in one submission. Reference preparation and final adjudication will be separate roles. Independently labelled examples will test the decision procedure before it is applied at scale.
+
+Adjudicators can confirm the vulnerability, contradict the claim, or find insufficient evidence. Confirmation requires independent support for both the defect and its consequence under the specified conditions. A run in which the consequence is absent can leave the claim unresolved. We will distinguish a demonstrable omission in the submitted evidence from a missing record that prevents assessment. Neither warrants an inference about the author's intent.
+
+We will account for delivered submissions, explicit declines, failed calls, and missing replies per assignment. Among delivered submissions, let \(V\), \(C\), and \(U\) count confirmations, contradictions, and unresolved judgments, respectively. For each source and agent, \(C/(V+C)\) measures the fraction contradicted among assessable submissions. With \(N=V+C+U\), the interval
+\[
+    \left[C/N,\;(C+U)/N\right]
+\]
+shows how that fraction could change across all deliveries if every unresolved judgment eventually resolved in either direction. These are sensitivity bounds. Sampling uncertainty requires a separate analysis. We leave ratios with a zero denominator undefined. One contradiction can establish that an error occurs, while estimating its frequency requires attention to selection and retention.
+
+\paragraph{Study 2. What explains confirmed discrepancies?}
+Fresh readers will receive masked evidence and open questions about discrepancies and comparable supported cases. We will preserve their initial judgments before reconciliation. We will examine competing explanations, including ambiguous documentation, reference errors, and failures of the execution environment. If these explain the discrepancies, the appropriate intervention may be to correct the evaluation procedure.
+
+\paragraph{Study 3. Which concepts generalize?}
+If the readings implicate missing semantic information, we will use the readings, published studies, and specifications to derive categories. Before defining categories, we will reserve related standards and project documents together to prevent near duplicates from crossing the split. We will freeze definitions before assessing coverage, overlap, and uncategorized cases on reserved materials. The number of categories is an empirical question.
+
+\paragraph{Study 4. Does guidance improve the evidence?}
+A matched trial requires a demonstrated problem, an independently assessable outcome, and enough scope for a meaningful improvement. We will specify the target effect, sample size rationale, and primary comparison before collection. The trial will compare standard instructions, a general planning reminder, and the complete validated framework. The planning condition helps distinguish the value of specific guidance from the effect of asking an agent to plan. We will match tasks and budgets, balance order, isolate sessions, and blind assessors. We will compare adequate demonstrations per assignment and evidence quality among assessable deliveries. The design estimates the effect of the framework as a whole.
+
+\subsection{From verified tasks to agent comparisons}
+
+For Track~2, we will run the frozen functional suite against the exact submission in a fresh copy. Each required observation must reach the submitted implementation. A verified mismatch establishes a failure. A pass requires all required checks to succeed. Unresolved execution or coverage gaps preclude a pass. For repairs, we will measure corrections among previously incorrect results and regressions among previously correct results on the same inputs.
+
+Track~4 will compare Claude Code and Codex separately for generation and repair. Both receive the same approved requirement for a matched task. Repair also provides a designated starter and a neutral problem description. Agents can inspect files, edit, compile, run commands, and revise using local feedback within budget. They cannot retrieve external information, consult other agents, inspect repository history, or see hidden tests. We will count delivery, compilation, execution, functional results, consistency across repetitions, time, tokens, and cost.
+
+A controlled feasibility study will ask how often security property tests detect a violation among functional passes. We will freeze both test sets and document overlap before collection. The denominator includes only functional passes with an assessable security result on the same compiled submission. The numerator counts those with at least one violated property. Missing security judgments remain visible. This estimate concerns the selected properties and cases.
+
+Track~5 will compare task populations, references, and outcome definitions across benchmarks before interpreting numerical differences. We will report paired effects and uncertainty accounting for repetitions and shared operations, revisions, and repositories. Independent replay will require manifests, analysis code, machine-readable outcomes, and an account of restricted inputs.

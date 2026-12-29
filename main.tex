@@ -1,0 +1,32 @@
+\documentclass[acmsmall,screen,review,anonymous]{acmart}
+\usepackage{tikz}
+\setcopyright{none}
+
+\acmConference[ISSTA 2027]{ACM International Symposium on Software Testing and Analysis}{September 7--10, 2027}{Singapore}
+\acmBooktitle{ISSTA 2027, anonymous review manuscript}
+\acmYear{2027}
+\acmDOI{}
+\acmISBN{}
+\begin{document}
+\title[Validating Functional Tests for Solidity Coding Agents]{Validating Functional Tests for Solidity Coding Agents}
+\subtitle{Toward Trustworthy Proofs of Vulnerability}
+\author{Anonymous}
+\begin{abstract}
+An agent can write a test that runs successfully on an audited contract yet accepts a wrong result. How often do project execution and controlled changes to test observations give different evidence? We report the construction of Solvibe, a benchmark that links ordinary behavior to code identified in Solidity audit findings. Among 181 findings across 35 repositories, 167 have a human-approved requirement and 141 have an approved functional suite. For 153 findings in the main series, two agents independently wrote checks. Of 276 checks that ran successfully against the original project, four missed an observation control. Conversely, eleven checks met the observation controls but had an unresolved project run. These discrepancies concern test validation. Establishing that a candidate proof of vulnerability demonstrates a reported defect and consequence requires separate evidence. We describe the independent assessments needed before comparing agents on generation and repair.
+\end{abstract}
+\ccsdesc[500]{Software and its engineering~Software testing and debugging}
+\ccsdesc[300]{Security and privacy~Software security engineering}
+\keywords{Solidity, test oracles, coding agents, benchmark construction, proof of vulnerability}
+\maketitle
+\input{sections/introduction}
+\input{sections/design}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/related}
+\input{sections/discussion}
+\input{sections/conclusion}
+\section*{Data Availability}
+The accompanying anonymous source archive contains the aggregate snapshot, the script that checks its arithmetic and produces the figure data, and the manuscript sources. These materials allow readers to reproduce the reported summaries. No public archive is available at this stage. The study is ongoing, and the underlying records contain hidden tests, links between masked tasks and original repositories, and private review records. Releasing those records during collection could expose evaluation material and reviewer identities. The aggregate archive alone cannot reproduce the original agent sessions or independently establish the correctness of each test.
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}
