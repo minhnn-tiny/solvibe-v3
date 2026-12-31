@@ -1,4 +1,11 @@
 {
+  "assigned_by_track": [
+    1176,
+    0,
+    0,
+    0,
+    0
+  ],
   "audit_sources": [
     124,
     18,
@@ -10,18 +17,50 @@
     1,
     1
   ],
+  "claims": {
+    "admission": {
+      "pending evidence": 12
+    },
+    "evidence": {
+      "no archived session": 7,
+      "requested version distinguished": 5
+    },
+    "review": {
+      "answers": {
+        "pinned_rule": {
+          "insufficient": 4,
+          "yes": 8
+        },
+        "proposed_records": {
+          "yes": 12
+        },
+        "scope": {
+          "yes": 12
+        }
+      },
+      "corrections": 0,
+      "reviewers": 1,
+      "submitted": 12
+    },
+    "status": {
+      "planned": 10,
+      "proposed split": 2
+    },
+    "verdicts": 0
+  },
   "cohort": {
     "main": [
       171,
       157,
-      133
+      134
     ],
     "pilot": [
       10,
       10,
-      8
+      10
     ]
   },
+  "cutoff": "2026-12-31",
   "generated": {
     "candidates": 306,
     "controls_ok": 295,
@@ -31,39 +70,72 @@
     "qualified_checks": 272
   },
   "generated_findings": {
-    "approved": 129,
+    "approved": 130,
     "control review needed": 1,
     "project check pending": 9,
     "project check unresolved": 6,
-    "selection pending": 7,
-    "suite proposed": 1
+    "selection pending": 7
   },
   "main_gaps": {
     "control review needed": 1,
     "project check pending": 9,
     "project check unresolved": 6,
-    "selection pending": 7,
-    "suite proposed": 1
+    "selection pending": 7
   },
   "pending_review": {
-    "main": 1,
-    "pilot": 1
+    "main": 0,
+    "pilot": 0
   },
-  "pilot_gaps": 2,
+  "pilot_controls": {
+    "allowed": 30,
+    "incorrect": 95
+  },
+  "pilot_gaps": 0,
   "pilot_observations": [
     49,
-    40
+    49
   ],
+  "previous_snapshot": {
+    "cohort": {
+      "main": [
+        171,
+        157,
+        133
+      ],
+      "pilot": [
+        10,
+        10,
+        8
+      ]
+    },
+    "generated": {
+      "candidates": 306,
+      "controls_ok": 295,
+      "corrected_controls_ok": 6,
+      "projects_ok": 276,
+      "projects_run": 288,
+      "qualified_checks": 272
+    },
+    "pilot_observations": [
+      49,
+      40
+    ],
+    "totals": [
+      181,
+      167,
+      141
+    ]
+  },
   "reference": {
     "branch": [
       25,
       25,
-      22
+      23
     ],
     "commit": [
       154,
       140,
-      118
+      120
     ],
     "version_ref": [
       2,
@@ -80,7 +152,7 @@
     [
       22,
       20,
-      14
+      15
     ],
     [
       14,
@@ -90,12 +162,12 @@
     [
       9,
       9,
-      8
+      9
     ],
     [
       9,
       9,
-      8
+      9
     ],
     [
       9,
@@ -278,6 +350,71 @@
     "roster": 10,
     "with_files": 4
   },
+  "retrospective_sessions": {
+    "all": {
+      "file_history": {
+        "edit record": 175,
+        "empty": 1,
+        "unresolved": 9,
+        "whole write": 623
+      },
+      "files": 808,
+      "linked": 71,
+      "match": {
+        "all_three": 62,
+        "audit_and_benchmark": 1,
+        "request_only": 425
+      },
+      "replies": {
+        "client error": 1,
+        "full reply": 190,
+        "leading excerpt": 63
+      },
+      "result_digests": 0,
+      "sessions": 254,
+      "status": {
+        "different versions across sessions": 1,
+        "no archived session": 110,
+        "no eligible target reading": 14,
+        "requested version distinguished": 52,
+        "shared bytes": 4
+      },
+      "target_reads": {
+        "partial target": 386,
+        "whole file": 102
+      },
+      "usable_findings": 57,
+      "usable_sessions": 204
+    },
+    "pilot": {
+      "file_history": {
+        "edit record": 5,
+        "unresolved": 1,
+        "whole write": 36
+      },
+      "files": 42,
+      "linked": 4,
+      "match": {
+        "request_only": 45
+      },
+      "replies": {
+        "full reply": 9,
+        "leading excerpt": 4
+      },
+      "result_digests": 0,
+      "sessions": 13,
+      "status": {
+        "no archived session": 6,
+        "requested version distinguished": 4
+      },
+      "target_reads": {
+        "partial target": 42,
+        "whole file": 3
+      },
+      "usable_findings": 4,
+      "usable_sessions": 13
+    }
+  },
   "reuse": 4,
   "revisions": [
     46,
@@ -288,18 +425,30 @@
     "HIGH": [
       52,
       46,
-      37
+      38
     ],
     "MEDIUM": [
       129,
       121,
-      104
+      106
     ]
+  },
+  "sources": {
+    "disposition": 90,
+    "effect_followup": 15,
+    "location": {
+      "archived aggregator": 2,
+      "archived publisher": 7,
+      "current publisher": 172
+    },
+    "publications": 33,
+    "publishers": 9,
+    "review_flags": 13
   },
   "totals": [
     181,
     167,
-    141
+    144
   ],
   "workflow_by_controls": {
     "successful": [

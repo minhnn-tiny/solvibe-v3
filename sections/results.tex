@@ -1,7 +1,7 @@
 \section{Construction Results}
 \label{sec:results}
 
-We report the construction records as of 30 December 2026. We count each finding once for coverage and each newly generated main-series check once for validation. Setup sessions, earlier studies, and revisions of the same evaluator input add no assignments to either count.
+We report the construction records as of 31 December 2026. We count each finding once for coverage and each newly generated main-series check once for validation. The rerun recorded 1,176 closed assignments, all in Track~1. These include authorship and review roles. Setup sessions, rehearsals, and evaluator corrections add no assignments. We exclude the 576 functional coding assignments from the earlier main study and its separate pilot. Their original eligibility rules and scores remain unchanged.
 
 \subsection{RQ1. Which findings yielded approved artifacts?}
 
@@ -13,19 +13,21 @@ We report the construction records as of 30 December 2026. We count each finding
 \toprule
 Cohort & Findings & Requirements & Suites & Suite coverage \\
 \midrule
-Pilot & 10 & 10 & 8 & 80.0\% \\
-Main & 171 & 157 & 133 & 77.8\% \\
+Pilot & 10 & 10 & 10 & 100.0\% \\
+Main & 171 & 157 & 134 & 78.4\% \\
 \midrule
-Combined & 181 & 167 & 141 & 77.9\% \\
+Combined & 181 & 167 & 144 & 79.6\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Of 181 findings, 167 (92.3\%) had an approved requirement. Among these, 141 (84.4\%) also had an approved suite (Table~\ref{tab:roster}). The eight pilot suites were frozen for grading. They account for 40 of the 49 observations recorded across the ten pilot requirements. We count the 133 main suites at human approval. One additional pilot suite awaited review and one pilot finding still lacked an agreed reference. Applying them to new submissions requires a separate freeze and eligibility check.
+Of 181 findings, 167 (92.3\%) had an approved requirement. Of these, 144 (86.2\%) also had an approved suite (Table~\ref{tab:roster}). The ten frozen pilot suites cover all 49 mapped observations. They ran successfully on the original project examples, accepted 30 allowed observations, and rejected 95 incorrect observations. The 134 main suites are counted at human approval. Applying a suite to a new submission requires a separate eligibility check and a frozen version.
+
+The previous snapshot on 30 December recorded 141 approvals. Two more pilot suites and one main suite received approval by this cutoff. The original eight-suite pilot record remains intact. The 37 findings still pending comprise 14 without approved wording and 23 with an approved requirement but no approved suite.
 
 Of the 157 main requirements, 130 followed agreement and consolidation, while 27 came from independent selection of one unchanged draft. Of the 14 findings without approved wording, ten needed clarification of scope or intended behavior and two lacked an executable comparison. One draft pair was incomplete and the lead withheld approval for one other finding. All remain in the roster.
 
-Four main findings reused validated checks. The remaining 153 received two new candidate checks each. Of these 153, 129 had a suite approved. One further suite awaited review. For nine findings, project execution was pending, and for six it remained unresolved after an attempt. One finding needed further review of the controls. In the other seven, both checks met the controls and completed the project workflow, but selection was pending. Thus even two successful candidates did not automatically supply an approved suite.
+Four main findings reused validated checks. The remaining 153 received two new candidate checks each. Of these 153, 130 had a suite approved. For nine findings, project execution was pending, and for six it remained unresolved after an attempt. One finding needed further review of the controls. In the other seven, both checks met the controls and completed the project workflow, but selection was pending. Thus even two successful candidates did not automatically supply an approved suite.
 
 \subsection{RQ2. What did each validation step detect?}
 
@@ -72,19 +74,50 @@ Four of the 276 successful workflows involved checks that missed an observation 
 }
 \end{tikzpicture}
 \caption{Construction status by repository. Each bar counts all findings for one repository. Segments are mutually exclusive, and each approved suite also has an approved requirement.}
-\Description{Thirty-five repository bars range from 35 findings to one. The first three have 30, 14, and 5 approved suites out of 35, 22, and 14 findings respectively. Three repositories have no approved suite.}
+\Description{Thirty-five repository bars range from 35 findings to one. The first three have 30, 15, and 5 approved suites out of 35, 22, and 14 findings respectively. Three repositories have no approved suite.}
 \label{fig:repo}
 \end{figure}
 
-The roster spans 35 repositories and 46 revisions. Approved requirements cover 34 repositories and 43 revisions. Approved suites cover 32 repositories and 40 revisions. One audit source accounts for 124 of the 181 findings. The three largest repositories contribute 71 findings and 49 approved suites. Retention varies even within this group (Figure~\ref{fig:repo}). The largest repository retains 30 of 35 findings, while the third largest retains five of 14. Weighting each repository equally gives a mean within-repository retention of 80.8\%, compared with 77.9\% when each finding has equal weight.
+The roster spans 35 repositories and 46 revisions. Approved requirements cover 34 repositories and 43 revisions. Approved suites cover 32 repositories and 40 revisions. One audit source accounts for 124 of the 181 findings. The three largest repositories contribute 71 findings and 50 approved suites. Retention varies even within this group (Figure~\ref{fig:repo}). The largest repository retains 30 of 35 findings, while the third largest retains five of 14. Weighting each repository equally gives a mean within-repository retention of 81.6\%, compared with 79.6\% when each finding has equal weight.
 
-Of the 52 findings rated high severity, 37 (71.2\%) had approved suites. Of 129 rated medium severity, 104 (80.6\%) did. These differences describe coverage at the cutoff. They cannot establish an effect of severity on test difficulty because the projects, evidence, and outstanding work differ across groups.
+Of the 52 findings rated high severity, 38 (73.1\%) had approved suites. Of 129 rated medium severity, 106 (82.2\%) did. These differences describe coverage at the cutoff. They cannot establish an effect of severity on test difficulty because the projects, evidence, and outstanding work differ across groups.
 
-\subsection{Retrospective pilot on the availability of independent evidence}
+\section{RQ4. Retrospective Evidence for Independent Assessment}
 \label{sec:retrospective}
 
-Could the records for the same ten pilot findings support an independent assessment of a prior PoV? We checked each report against its recorded revision, source tree, target file, and comparison receipt. We then examined the archived inventory for a candidate linked to an independently documented observation of the reported consequence. We kept these records separate from the new construction assignments.
+\subsection{Tracing the original report}
 
-All ten comparison versions had a recorded ordinary execution. The inventory listed 42 nonempty candidate files across four findings, with 8, 9, 10, and 15 files respectively. The other six findings had no retained file in this inventory. File counts cannot identify which submissions were delivered or which version an evaluator should assess. None of the ten records linked a specific submission to an admitted independent observation. We therefore assigned no verdicts. The failure rate is undefined.
+The findings span 33 report or contest groups from nine publishers. We located 172 entries in current publisher materials and seven in archived publisher reports. The remaining two had archived aggregator records, but we could not verify the original judging pages. A second reading located reported consequences for all 15 entries for which the initial search missed an effect. A separate register flagged 13 entries for source discrepancies or access limitations. Those flags answer a different question from the search for reported effects. We found an explicit response or disposition for 90 of 181 findings. These include disputes and acknowledgments. Even a statement that a fix was verified cannot identify which artifact a later agent delivered.
 
-This result identifies a practical requirement for the prospective study. The evaluator must preserve the link between each assignment, the exact submission, the claim, and the independent observations at collection time. A later reviewer cannot reconstruct that link from the number of retained files or a successful functional execution.
+\subsection{What the archived sessions establish}
+
+The archive links 254 sessions to 71 findings. For 57 findings we found at least one usable read of the file cited in the report (Table~\ref{tab:archive}). The 204 sessions with such evidence contain 102 eligible whole reads and 386 eligible partial reads of the cited file. On one finding, different sessions pointed to different versions. Collapsing these records to a single revision would hide that disagreement.
+
+\begin{table}[t]
+\caption{Historical evidence about the file seen during authoring. Each row counts findings. The pilot column is a subset of the full roster.}
+\label{tab:archive}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Evidence in archived sessions & All findings & Pilot findings \\
+\midrule
+Requested version distinguished without conflict & 52 & 4 \\
+Different versions across sessions & 1 & 0 \\
+Reads shared by all three versions & 4 & 0 \\
+Linked session without a usable cited file read & 14 & 0 \\
+No linked session & 110 & 6 \\
+\midrule
+Total & 181 & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Of the 254 sessions, 190 had a complete reply in the saved result, 63 had only a leading excerpt, and one ended with a client error. The file inventory held 808 candidate files. Of these, 623 had a final whole write on record and 175 had an edit record. Nine remained unresolved and one was empty. The checked results contained no full digest for the corresponding candidate file. An edit history can explain how a file was created without establishing its selection for delivery.
+
+\subsection{Why the pilot claims remain unassessed}
+
+The ten pilot findings yielded 12 reference plans because two reports each alleged a further financial consequence. The reviewer judged the scope and proposed observations adequate for planning in all 12 cases. For eight, the pinned documentation supplied at least a partial rule. For four it supplied only context. A plan identifies evidence to collect. It provides no independent observation of the consequence.
+
+The pilot archive contained 13 sessions for four findings covering five of the 12 plans. All three whole reads and 42 eligible partial reads of cited files distinguished the requested version among the three sources. The same four findings accounted for 42 nonempty files. We could trace a final write or edit for 41. These are repeated observations of four findings. The other six findings, covering seven claims, had no linked session.
+
+None of the 12 claims could be linked to an identified delivery, execution conditions, and independent observations. All verdicts remained blank. The historical assignment count for these security submissions, the delivery fraction, and the contradiction rate are unknown. Counting the 42 files as deliveries or the 12 plans as adjudicated claims would create denominators that the records cannot support.

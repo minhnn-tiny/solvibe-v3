@@ -9,11 +9,12 @@ We study how to assess coding agents that implement and repair Solidity software
 
 We present Solvibe, a benchmark under construction that separates these sources of evidence. Its central research question is whether an agent's candidate PoV faithfully demonstrates the reported defect and consequence on the specified revision. We first need to establish how often independent evidence can answer that question. Otherwise a low error count could reflect a shortage of assessable claims.
 
-This paper reports how we reconstructed tasks from historical findings, translated their ordinary behavior into specifications, and evaluated candidate functional checks. We examine the distinction between detecting erroneous observations and running against the original project. We also specify the evidence needed for independent PoV verification and for subsequent comparisons of generation and repair. The measurements in this paper concern benchmark construction. The accuracy of PoV judgments and the relative capabilities of coding agents remain open empirical questions.
+This paper reports how we reconstructed tasks from historical findings, translated their ordinary behavior into specifications, and evaluated candidate functional checks. We examine the distinction between detecting erroneous observations and running against the original project. We also specify the evidence needed for independent PoV verification and for subsequent comparisons of generation and repair. A separate retrospective analysis asks how far archived records can support a judgment about a specific delivery. The accuracy of PoV judgments and the relative capabilities of coding agents remain open empirical questions.
 
-We address three questions about construction in this snapshot.
+The first three questions concern construction. The fourth concerns the availability of independent evidence.
 \begin{description}
 \item[RQ1] Which findings yield an approved behavioral requirement and functional suite?
 \item[RQ2] When do controlled observations and project execution disagree about an agent's check?
 \item[RQ3] How does the mix of projects and findings change through selection?
+\item[RQ4] How far can we trace a reported consequence from an audit finding to a delivered submission and independent observations?
 \end{description}
