@@ -1,6 +1,6 @@
-# Validating Functional Tests for Solidity Coding Agents
+# From Test Execution to Vulnerability Claims in Solidity
 
-Anonymous research paper draft for ISSTA 2027. The subtitle is *Toward Trustworthy Proofs of Vulnerability*.
+Anonymous research paper for ISSTA 2027. The LaTeX entry point is `main.tex`.
 
 The draft covers the 31 December 2026 construction snapshot and a separate retrospective review of source records, archived sessions and twelve pilot claim plans. It reports no results for implementation, repair, security property evaluation, or PoV verification. Planned studies use prospective language. The anonymous aggregate package supports arithmetic checks and figure reproduction. It cannot replay the private project workflows or reproduce the review decisions.
 

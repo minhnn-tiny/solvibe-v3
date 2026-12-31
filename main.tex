@@ -8,25 +8,24 @@
 \acmDOI{}
 \acmISBN{}
 \begin{document}
-\title[Validating Functional Tests for Solidity Coding Agents]{Validating Functional Tests for Solidity Coding Agents}
-\subtitle{Toward Trustworthy Proofs of Vulnerability}
+\title{From Test Execution to Vulnerability Claims in Solidity}
 \author{Anonymous}
 \begin{abstract}
-Can a reviewer verify the consequence claimed by an agent's test? A successful test run establishes little if the assertion accepts an incorrect result or the record cannot identify the submission under review. We study both problems while constructing Solvibe, a Solidity benchmark based on 181 audit findings from 35 repositories and 46 revisions. We obtained human approval for 167 behavioral requirements and 144 functional suites. Two agents independently wrote checks for 153 findings in the main series. Four of the 276 checks that ran successfully on the original project missed an observation control. Eleven checks met the controls but had an unresolved project run. In a separate retrospective analysis, we linked 254 archived sessions to 71 findings. For the ten pilot findings, we reviewed plans for assessing 12 reported consequences. None could be linked to a documented delivery with independent outcome evidence. All 12 remain unassessed. We specify how to collect the missing evidence and how to test, conditional on demonstrated discrepancies, whether guidance improves the quality of proofs of vulnerability.
+A test can run successfully and still accept a result that violates its specification. When a coding agent offers a test as evidence of a vulnerability, the reviewer must also establish which submission ran and whether it demonstrated the reported consequence. We study both problems in Solvibe, a benchmark under construction from 181 Solidity audit findings across 35 repositories and 46 revisions. A human reviewer approved requirements for 167 findings and functional suites for 144. Two coding agents independently produced 306 checks for 153 findings. We supplied controlled observations to all 306 checks and attempted to run 288 on the original projects. Four of the 276 checks that ran successfully missed a controlled discrepancy. Among the same 288 attempts, 283 checks met the controls, yet 11 of their project runs remained unresolved. A separate retrospective analysis linked 254 archived sessions to 71 findings. For ten pilot findings, we examined plans to assess 12 reported consequences. We found no record linking any claim to a documented delivery and independent observations of its outcome. All 12 claims remain unassessed. These findings show why a benchmark must test what an assertion can distinguish and preserve the evidence connecting an observed outcome to a particular submission.
 \end{abstract}
 \ccsdesc[500]{Software and its engineering~Software testing and debugging}
 \ccsdesc[300]{Security and privacy~Software security engineering}
 \keywords{Solidity, test oracles, coding agents, benchmark construction, proof of vulnerability}
 \maketitle
 \input{sections/introduction}
-\input{sections/design}
+\input{sections/related}
 \input{sections/methods}
 \input{sections/results}
-\input{sections/related}
 \input{sections/discussion}
+\input{sections/design}
 \input{sections/conclusion}
 \section*{Data Availability}
-The accompanying anonymous source archive contains the aggregate construction and retrospective records, the script that checks their arithmetic and produces the figure data, and the manuscript sources. These materials allow readers to reproduce the reported summaries. The underlying execution and review records remain restricted during collection. They contain hidden tests, links between masked tasks and original repositories, and private review records. Releasing those records during collection could expose evaluation material and reviewer identities. The aggregate archive alone cannot reproduce the original agent sessions or independently establish the correctness of each test.
+The anonymous source package includes the aggregate counts, a consistency checker, and the code that draws the repository figure. These files reproduce the arithmetic in the tables. They do not reconstruct individual sessions or independently validate the judgments. The underlying execution and review records remain restricted during collection because they include hidden tests, links between masked tasks and project sources, and private reviewer information.
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
 \end{document}

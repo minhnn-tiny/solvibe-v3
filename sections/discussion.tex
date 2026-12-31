@@ -1,20 +1,21 @@
 \section{Interpretation and Threats to Validity}
 \label{sec:discussion}
 
-\paragraph{What can a selected suite establish?}
-A project run and a controlled observation answer complementary questions. The former can show that the fixture reaches the intended operation. The latter can distinguish assertions that agree on the result of that operation. Neither establishes that the expectation itself is justified. Tracing the expectation to the requirement lets a reviewer examine that assumption independently. For a PoV the corresponding question is more demanding. A reviewer who observes a change must also establish which rule it violates, who is affected, and why the reported defect accounts for the consequence.
+\subsection{What links a test to a claim?}
 
-\paragraph{Construct validity.}
+The construction study and the retrospective analysis expose different limits of execution evidence. For the ticket check we could identify the exact assertion, hold its other inputs fixed and show a discrepancy. For the archived claims we could sometimes identify the version an agent read, yet could not identify a delivered artifact to which a discrepancy could be attributed. Only in the ticket example could we attribute an error to a particular assertion.
+
+This distinction has consequences for benchmark design. Consider a reviewer who finds several candidate files and chooses the one that best reproduces the report. That choice would evaluate what the reviewer could recover from a collection of files. It would answer a different question from whether the agent delivered a faithful demonstration under the assignment's selection rule. Preserving that rule and the digest of the selected artifact at delivery makes the latter question answerable. An execution record must then bind the artifact to the revision, environment and observations used for assessment.
+
+The comparison program matters for the same reason. Removing an operation can leave a project executable while making the claimed consequence impossible to observe. A documented upstream repair can support a more informative comparison if the operation and relevant conditions are preserved. We would retain the complete patch and assess comparability for each claim. If several changes could explain a difference, we would leave attribution to a particular fix unresolved. The evidence for the claim on the original revision must stand on its own.
+
+\subsection{Limits of inference}
+
+\paragraph{Validity of the oracle.}
 A plausible functional requirement can omit an interaction the report leaves implicit. Both agents see the same specification and observation interface, so an omitted field can escape both checks. An artificial observation may also represent a state no execution can reach. The controls establish sensitivity only to the changes supplied. We do not infer a false-negative rate for real implementations or for PoVs from the four missed controls.
 
-\paragraph{Internal validity.}
-The human reviewer saw AI suggestions for the suites and reference plans. The decisions document assisted approval. They cannot establish agreement between independent readers. The reviewer of the reference plans assessed the proposed observations without supplying outcome labels. The common fixture and the corrections to evaluator inputs further limit comparisons between agents. Retaining the first outcomes makes those corrections visible.
+\paragraph{Review and dependence.}
+The human reviewer saw AI suggestions for the suites and reference plans. These decisions document assisted approval. They cannot establish agreement between independent readers. The reviewer of the reference plans assessed the proposed observations without supplying outcome labels. The common fixture and the corrections to evaluator inputs further limit comparisons between agents. Retaining the first outcomes makes those corrections visible.
 
-\paragraph{Selection and generalization.}
-Findings with precise locations, supported expectations and reproducible builds have more opportunities to reach evaluation. Coverage of these findings cannot establish performance on projects with unavailable dependencies or ambiguous reports. Weighting findings gives repositories with more findings greater influence on the estimate of coverage than weighting repositories equally (Section~\ref{sec:results}). Several findings share code, so treating them as independent replications would overstate precision. Tools were restricted during the assignments. Prior exposure to public project history through training remains possible.
-
-\paragraph{Retrospective evidence.}
-The investigator had seen earlier archive results, and the partial-read analysis was exploratory. Records may be missing selectively. Consider a reviewer who chooses the file that best reproduces a report from among several archived versions. That choice would measure what the reviewer could recover. To evaluate what an agent actually delivered, a benchmark must preserve the assignment, selection rule and digest of the chosen artifact at delivery. An execution record must then connect that artifact to the revision, environment and independent observations.
-
-\paragraph{Limits of the present evidence.}
-The construction study evaluates generated assertions. Measuring implementation or repair quality requires evaluating the resulting code. The retrospective pilot shows why a count of files cannot substitute for a count of assessed submissions. Even the sensitivity bounds in Section~\ref{sec:verification} require a known population of delivered submissions. The pilot therefore supports neither an estimate of the discrepancy rate nor a conclusion about the benefits of additional guidance.
+\paragraph{Selection and retention.}
+Findings that identify precise locations and build with available dependencies have more opportunities to reach suite approval. Findings also share projects and operations. The retrospective investigator had seen earlier archive results, and the partial-read analysis was exploratory. Records may be missing selectively. The missing records for the ten pilot findings tell us little about the availability of evidence in other projects. Public source history may also have entered model training. Restricting tools during a session does not control prior exposure.
