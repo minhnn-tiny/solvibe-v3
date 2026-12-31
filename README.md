@@ -31,6 +31,12 @@ The frozen `counts.json` file is the only data input. Counts in the narrative an
 * The prior snapshot summary under `previous_snapshot` keeps the 141 approvals as of 30 December separate from the 144 approvals in this snapshot. No further main candidate checks entered the workflow matrix.
 * The `sources` object describes documentary coverage. The 15 second readings for effects and 13 flags for source discrepancies or access limitations use separate criteria. Their counts should not be added. The `claims` object covers the twelve plans, their single human review and the decision to leave all verdicts blank. The `retrospective_sessions` object counts findings, archived sessions, files and read events separately. All 42 files in the pilot inventory also appear among the 808 files across the full archive. The historical assignment count and delivery and contradiction rates for those records are unknown.
 
+## Reading the validation table
+
+Two agents wrote one check each for 153 main findings. The 306 checks include 288 for which a project run was attempted. Of 276 successful runs, four involved a missed observation control. Of 301 checks that met the observation controls, 18 had no project attempt. The other 283 include 11 whose runs remained unresolved. Both statements follow from the same table. They describe different conditional populations.
+
+The 144 pairs with project attempts are a subset of the main series. The 144 approved suites include the pilot and the main series. Equal totals do not imply that the same findings were counted.
+
 ## Evidence limits
 
 The source archive excludes the underlying private registers, the script that joins those registers, project sources and agent outputs. Running the aggregate checks validates internal consistency only. The reserved project tasks and underlying controls cannot be independently replayed from these files. The AI use disclosure and study design should be reviewed alongside the data access statement before submission.

@@ -1,7 +1,7 @@
 \section{Construction Results}
 \label{sec:results}
 
-We report the construction records as of 31 December 2026. We count each finding once for coverage and each newly generated main-series check once for validation. The rerun recorded 1,176 closed assignments, all in Track~1. These include authorship and review roles. Setup sessions, rehearsals, and evaluator corrections add no assignments. We exclude the 576 functional coding assignments from the earlier main study and its separate pilot. Their original eligibility rules and scores remain unchanged.
+Our analysis uses the 31 December 2026 snapshot taken before later additions to the benchmark. All 1,176 assignments in this snapshot concern construction, including drafting and review. The earlier study's 576 functional coding assignments and its separate pilot fall outside this population. Their original eligibility and scores remain unchanged.
 
 \subsection{RQ1. Which findings yielded approved artifacts?}
 
@@ -21,13 +21,13 @@ Combined & 181 & 167 & 144 & 79.6\% \\
 \end{tabular}
 \end{table}
 
-Of 181 findings, 167 (92.3\%) had an approved requirement. Of these, 144 (86.2\%) also had an approved suite (Table~\ref{tab:roster}). The ten frozen pilot suites cover all 49 mapped observations. They ran successfully on the original project examples, accepted 30 allowed observations, and rejected 95 incorrect observations. The 134 main suites are counted at human approval. Applying a suite to a new submission requires a separate eligibility check and a frozen version.
+A human reviewer approved requirements for 167 of the 181 findings (92.3\%). Among these 167 findings, 144 also had an approved suite (86.2\%). Including the 14 findings without approved requirements gives suite coverage of 79.6\% of the original inventory (Table~\ref{tab:roster}).
 
-The previous snapshot on 30 December recorded 141 approvals. Two more pilot suites and one main suite received approval by this cutoff. The original eight-suite pilot record remains intact. The 37 findings still pending comprise 14 without approved wording and 23 with an approved requirement but no approved suite.
+All ten pilot suites were frozen for future grading. They covered 49 required observations. The suites ran successfully on the original project examples, accepted 30 allowed observations and rejected 95 controlled errors. The 134 main suites are counted at human approval. These decisions concern the tests. Evaluating an agent's implementation requires executing the suite on that submission.
 
 Of the 157 main requirements, 130 followed agreement and consolidation, while 27 came from independent selection of one unchanged draft. Of the 14 findings without approved wording, ten needed clarification of scope or intended behavior and two lacked an executable comparison. One draft pair was incomplete and the lead withheld approval for one other finding. All remain in the roster.
 
-Four main findings reused validated checks. The remaining 153 received two new candidate checks each. Of these 153, 130 had a suite approved. For nine findings, project execution was pending, and for six it remained unresolved after an attempt. One finding needed further review of the controls. In the other seven, both checks met the controls and completed the project workflow, but selection was pending. Thus even two successful candidates did not automatically supply an approved suite.
+Four of the 157 main findings with approved requirements reused validated checks. Two agents wrote one check each for the remaining 153 findings. Of those, 130 reached suite approval. For nine findings no project execution had been attempted, and for six the attempt remained unresolved. One required further scrutiny of the controls. For the other seven, both candidates met the controls and completed the project workflow, yet selection remained open. Taken together, 23 findings with approved requirements still lacked a selected suite. Along with the 14 lacking approved wording, these account for all 37 outstanding findings.
 
 \subsection{RQ2. What did each validation step detect?}
 
@@ -48,9 +48,9 @@ Total & 301 & 5 & 306 \\
 \end{tabular}
 \end{table}
 
-Initially, 295 of 306 candidates met the synthetic controls. Six additional candidates met them in separate evaluations with corrected controls. We report both stages because a poorly constructed input can cause rejection of a sound assertion. We attempted project workflows for 288 checks. Of these, 276 ran successfully. In total, 272 candidates (88.9\%) met both conditions (Table~\ref{tab:matrix}).
+Across 153 pairs, 295 of 306 checks met the original observation controls. Six more met the controls in separate evaluations after corrections to the evaluator inputs. We attempted project runs for 288 checks, of which 276 completed successfully. Overall, 272 checks (88.9\% of 306) met both conditions (Table~\ref{tab:matrix}).
 
-Four of the 276 successful workflows involved checks that missed an observation control. The ticket example in Section~\ref{sec:introduction} is one of the four. In the other direction, 11 of the 283 candidates that met the controls and had a project attempt lacked a successful workflow. The 18 unattempted cases contribute to neither discrepancy. Execution conditions were shared within each pair. On all 144 findings with attempted workflows, either both checks completed the workflow or neither did. This pattern makes project setup a plausible explanation for unresolved runs. The counts alone cannot locate the cause.
+Four of the 276 checks with successful workflows missed an observation control. In the ticket example (Section~\ref{sec:introduction}), a one-unit change distinguished the checks even though the original run satisfied both. Of the 301 checks meeting the controls, 18 had no project attempt. Among the remaining 283, 11 had unresolved runs. A missed control can identify a specific discrepancy in an assertion. An unresolved execution, by contrast, can also arise from a problem with the fixture or the build. In all 144 main findings with a project attempt, either both candidates completed the workflow or neither did. Thus the 12 unresolved attempts involved six findings. The two candidates shared a fixture in each pair, so these outcomes cannot isolate the cause.
 
 \subsection{RQ3. How did coverage change through selection?}
 
@@ -78,7 +78,7 @@ Four of the 276 successful workflows involved checks that missed an observation 
 \label{fig:repo}
 \end{figure}
 
-The roster spans 35 repositories and 46 revisions. Approved requirements cover 34 repositories and 43 revisions. Approved suites cover 32 repositories and 40 revisions. One audit source accounts for 124 of the 181 findings. The three largest repositories contribute 71 findings and 50 approved suites. Retention varies even within this group (Figure~\ref{fig:repo}). The largest repository retains 30 of 35 findings, while the third largest retains five of 14. Weighting each repository equally gives a mean within-repository retention of 81.6\%, compared with 79.6\% when each finding has equal weight.
+The roster spans 35 repositories and 46 revisions. Approved requirements cover 34 repositories and 43 revisions, and approved suites cover 32 repositories and 40 revisions. The small decline in the repository count masks variation within projects. The largest repository contributes 30 approved suites from 35 findings, whereas the third largest contributes five from 14 (Figure~\ref{fig:repo}). The three largest together contribute 50 suites from 71 findings. The mean of the 35 within-repository coverage proportions is 81.6\%, compared with 79.6\% when each finding receives equal weight.
 
 Of the 52 findings rated high severity, 38 (73.1\%) had approved suites. Of 129 rated medium severity, 106 (82.2\%) did. These differences describe coverage at the cutoff. They cannot establish an effect of severity on test difficulty because the projects, evidence, and outstanding work differ across groups.
 
@@ -87,7 +87,7 @@ Of the 52 findings rated high severity, 38 (73.1\%) had approved suites. Of 129 
 
 \subsection{Tracing the original report}
 
-The findings span 33 report or contest groups from nine publishers. We located 172 entries in current publisher materials and seven in archived publisher reports. The remaining two had archived aggregator records, but we could not verify the original judging pages. A second reading located reported consequences for all 15 entries for which the initial search missed an effect. A separate register flagged 13 entries for source discrepancies or access limitations. Those flags answer a different question from the search for reported effects. We found an explicit response or disposition for 90 of 181 findings. These include disputes and acknowledgments. Even a statement that a fix was verified cannot identify which artifact a later agent delivered.
+The 181 findings span 33 report or contest groups from nine publishers. One publisher accounts for 124 findings. We located 172 entries in current publisher materials and seven in archived publisher reports. The two remaining entries survived in aggregator records, but we could not verify the original judging pages. A second reading located a reported consequence in all 15 entries where the initial search had missed one. A separate screen flagged 13 records for discrepancies or access limitations. We found a response or disposition for 90 findings, including disputes and acknowledgments. These sources establish what was reported. They cannot document what a later agent delivered.
 
 \subsection{What the archived sessions establish}
 
@@ -120,4 +120,4 @@ The ten pilot findings yielded 12 reference plans because two reports each alleg
 
 The pilot archive contained 13 sessions for four findings covering five of the 12 plans. All three whole reads and 42 eligible partial reads of cited files distinguished the requested version among the three sources. The same four findings accounted for 42 nonempty files. We could trace a final write or edit for 41. These are repeated observations of four findings. The other six findings, covering seven claims, had no linked session.
 
-None of the 12 claims could be linked to an identified delivery, execution conditions, and independent observations. All verdicts remained blank. The historical assignment count for these security submissions, the delivery fraction, and the contradiction rate are unknown. Counting the 42 files as deliveries or the 12 plans as adjudicated claims would create denominators that the records cannot support.
+The four findings with extensive records and the six without a linked session led to the same decision. In every case, we lacked an identifiable delivery under the original selection rule and a record linking that delivery to an execution and independent observations. All 12 therefore remained unassessed. The number of historical assignments is unknown. Neither the 42 files nor the 12 plans supply a denominator for a delivery or contradiction rate.
