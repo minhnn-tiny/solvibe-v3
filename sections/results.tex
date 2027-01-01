@@ -3,7 +3,7 @@
 
 \subsection{RQ1. How often can we recover and test the ordinary behavior?}
 
-A human reviewer approved a requirement for 167 of the 181 findings (92.3\%). Of these 167, 144 also had an approved suite (86.2\%). Relative to the original roster, suite coverage was 79.6\% (Table~\ref{tab:roster}). The distinction between the denominators matters because a failure to recover the intended behavior precludes evaluating the corresponding tests.
+Of the 181 findings, 167 (92.3\%) yielded a requirement approved by a human reviewer. Among those 167, the reviewer approved suites for 144 (86.2\%). Conditioning on the availability of a requirement thus gives a more favorable estimate of coverage than using the full inventory, in which the same suites account for 79.6\% of findings (Table~\ref{tab:roster}).
 
 \begin{table}[t]
 \caption{Findings with approved requirements and suites. Each row follows the same findings through both decisions. The last column uses all findings in that row as its denominator.}
@@ -21,13 +21,13 @@ Combined & 181 & 167 & 144 & 79.6\% \\
 \end{tabular}
 \end{table}
 
-\paragraph{Where specification stopped.}
-Of the 157 main requirements, 130 followed agreement and consolidation. The other 27 came from independent selection of an unchanged draft. Of the 14 findings without approved wording, ten needed clarification of the scope or intended behavior. Two lacked an executable comparison. One did not yield a complete pair of drafts, and the lead withheld approval for one other finding.
+\paragraph{Recoverability of the specification.}
+Agreement between the two models followed by consolidation accounted for 130 of the 157 requirements in the main series. Independent selection of one unchanged draft accounted for the remaining 27. Among the 14 findings without approved wording, uncertainty about the scope or intended behavior predominated, affecting ten. Two lacked an executable comparison, one lacked a complete pair of drafts, and the lead withheld approval for one other finding.
 
-\paragraph{Where test selection stopped.}
-Four of the 157 main findings reused validated checks. The two agents each wrote one check for every remaining finding. Of those 153 findings, 130 reached suite approval. For nine findings no project execution had been attempted, and for six the attempt remained unresolved. For one finding, the controls required further scrutiny. For the other seven, both candidates met the controls and completed the project workflow, yet selection remained open. Taken together, 23 findings with approved requirements still lacked a selected suite. Along with the 14 lacking approved wording, these account for all 37 outstanding findings.
+\paragraph{From requirements to suites.}
+Existing checks sufficed for four of the 157 main findings with approved requirements. Each agent wrote one check for each of the other 153 findings, of which 130 reached suite approval. Of the 23 still awaiting selection, nine lacked an attempted project run and six had an unresolved attempt. One required further examination of the controls. In the remaining seven, both candidates met the controls and completed the project workflow, yet selection remained open. Together with the 14 findings lacking approved wording, these 23 account for all 37 outstanding findings.
 
-All ten pilot suites were frozen for future grading. They covered 49 required observations. The suites ran successfully on the original project examples, accepted 30 allowed observations and rejected 95 controlled errors. The 134 main suites are counted at human approval. These decisions concern the tests. Evaluating an implementation requires executing the suite on that submission.
+We froze all ten pilot suites for future grading. Across 49 required observations, the suites completed the original project examples, accepted 30 allowed observations and rejected 95 controlled errors. For the 134 main suites, the endpoint reported here is human approval. Evaluating a new implementation requires a separate execution of the frozen suite against that submission.
 
 \subsection{RQ2. What did each validation procedure reveal?}
 \label{sec:discrepancies}
@@ -49,15 +49,15 @@ Total & 301 & 5 & 306 \\
 \end{tabular}
 \end{table}
 
-Across 153 pairs, 295 of 306 checks met the original observation controls. Six more met the controls in separate evaluations after corrections to the evaluator inputs. We attempted project runs for 288 checks, of which 276 completed successfully. Overall, 272 checks (88.9\% of 306) met both conditions (Table~\ref{tab:matrix}).
+The two validation procedures overlapped substantially. Of the 306 checks in 153 pairs, 272 (88.9\%) met the controls and ran successfully on the original project (Table~\ref{tab:matrix}). In reaching this count, we distinguished the 295 checks that met the original controls from six additional checks that met them after corrections to evaluator inputs. We attempted 288 project runs, of which 276 completed successfully.
 
-\paragraph{What successful execution missed.}
-Four of the 276 checks with successful workflows missed an observation control. The ticket check illustrates how this can happen. We held the other observations fixed and changed only the collected amount from 12 to 13. Both agents' checks had accepted the original project example. The controlled change distinguished them because only one enforced the exact amount. This is an observed difference in what the checks reject on a specified input. It gives no estimate of how often real implementations would produce that input.
+\paragraph{Discrepancies concealed by successful execution.}
+Four of the 276 checks that ran successfully missed a control. For the ticket check, the observation that exposed the discrepancy differed from the accepted observation in only one field. Changing the collected amount from 12 to 13 preserved positivity but violated equality with the expected amount. The original project example satisfied both predicates, concealing the difference between the two agents' checks. The controlled observation identifies a specific restriction on what one assertion detects, without establishing how often an implementation would produce that observation.
 
-\paragraph{What the controls left unresolved.}
-Of the 301 checks that met the controls, 18 had no project attempt. Among the remaining 283, 11 lacked a successful run. The two kinds of evidence differ in what they establish. A missed control supplies a concrete example of an assertion accepting an error or rejecting an allowed result. An unresolved run can arise from a problem in the fixture, build or execution. It leaves the behavior of the assertion on the project open.
+\paragraph{Uncertainty about execution.}
+Conversely, of the 301 checks that met the controls, 18 had no project attempt and 11 of the remaining 283 lacked a successful run. There is an asymmetry between these results. A missed control supplies an example of an assertion accepting an erroneous observation or rejecting an allowed one. An unresolved execution leaves the assertion's behavior on the project unknown because the fixture, build or execution itself may have prevented observation.
 
-For each of the 144 main findings with attempted project runs, either both candidates completed the workflow or neither did. The 12 unresolved attempts therefore correspond to six findings. Although the two candidates for each finding shared a fixture, these records cannot isolate the cause of their common outcome.
+Indeed, for every one of the 144 findings with attempted project runs, either both candidates completed the workflow or neither did. The 12 unresolved attempts were therefore concentrated in six findings. Although the candidates within each pair shared a fixture, the available records do not identify the cause of their common outcome.
 
 \subsection{RQ3. Which projects remained represented?}
 
@@ -85,15 +85,17 @@ For each of the 144 main findings with attempted project runs, either both candi
 \label{fig:repo}
 \end{figure}
 
-The roster spans 35 repositories and 46 revisions. Approved requirements cover 34 repositories and 43 revisions, and approved suites cover 32 repositories and 40 revisions. The small decline in the number of repositories masks wide variation in the share of each project covered. The largest repository contributes 30 approved suites from 35 findings, whereas the third largest contributes five from 14 (Figure~\ref{fig:repo}). The three largest together contribute 50 suites from 71 findings.
+At the repository level, the change in coverage appears modest. Of the original 35 repositories and 46 revisions, 34 repositories and 43 revisions remained represented after requirement approval, and 32 repositories and 40 revisions after suite approval. Within repositories, however, the share of findings retained varied considerably. The largest repository contributed 30 approved suites from 35 findings, whereas the third largest contributed five from 14 (Figure~\ref{fig:repo}). Together, the three largest repositories contributed 50 suites from 71 findings.
 
-Giving every repository equal weight yields a mean within-repository coverage of 81.6\%, compared with 79.6\% when every finding has equal weight. Coverage also varies by the severity reported in the audit. Of the 52 high-severity findings, 38 (73.1\%) reached suite approval, compared with 106 of 129 medium-severity findings (82.2\%). These comparisons describe selection at the cutoff. They do not separate severity from differences in projects, documentation or remaining work.
+Mean coverage across repositories was 81.6\% when each repository received equal weight, compared with 79.6\% when each finding received equal weight. We also observed differences by reported severity. Suites were approved for 38 of 52 high-severity findings (73.1\%) and 106 of 129 medium-severity findings (82.2\%). These descriptive contrasts reflect the mix of projects, the availability of documentation and the work remaining at the cutoff. They cannot identify an effect of severity on testability.
 
 \subsection{RQ4. How far can we trace a vulnerability claim?}
 \label{sec:retrospective}
 
 \paragraph{Locating the reported consequence.}
-The 181 findings span 33 report or contest groups from nine publishers. One publisher accounts for 124 findings. We located 172 entries in current publisher materials and seven in archived publisher reports. The two remaining entries survived in aggregator records, but we could not verify the original judging pages. A second reading located a reported consequence in all 15 entries where the initial search had missed one. A separate screen flagged 13 records for discrepancies or access limitations. We found a response or disposition for 90 findings, including disputes and acknowledgments. These sources establish what was reported. They cannot document what a later agent delivered.
+We could locate a publisher's entry for all but two of the 181 findings. Of the entries, 172 appeared in current materials and seven in archived publisher reports. For the remaining two, aggregator records survived but the original judging pages could not be verified. The findings spanned 33 report or contest groups from nine publishers, of which one accounted for 124 findings.
+
+A second reading recovered the reported consequence for each of the 15 entries where the initial search had missed it. A separate screen for discrepancies or access limitations flagged 13 records. We located explicit responses or dispositions for 90 findings, including acknowledgments and disputes. Such records help characterize the original claim, while providing no direct evidence about the subsequent delivery of an agent's work.
 
 \begin{table}[t]
 \caption{Historical evidence about the file seen during authoring. Each row counts findings. The pilot column is a subset of the full roster.}
@@ -115,14 +117,14 @@ Total & 181 & 10 \\
 \end{table}
 
 \paragraph{Identifying the code seen during authoring.}
-The archive linked 254 sessions to 71 findings. For 57 findings at least one session contained a usable read of the cited file (Table~\ref{tab:archive}). Across 204 such sessions we counted 102 eligible whole reads and 386 eligible partial reads. On one finding, reads in different sessions pointed to different versions. Inferring a single execution revision from those sessions would hide the disagreement.
+For 71 findings, we could link the report to one or more of the 254 archived sessions. For 57 of these findings, the archive also contained a usable read of the cited file (Table~\ref{tab:archive}). Across the 204 sessions with such evidence, we counted 102 eligible whole reads and 386 eligible partial reads. In one finding, different sessions pointed to different versions. Assigning a single revision to that finding would conceal the discrepancy.
 
 \paragraph{Identifying the delivery.}
-The saved result contained a full reply for 190 sessions and only a leading excerpt for 63. One session ended with a client error. Of 808 retained candidate files, 623 had a final whole write on record, 175 had an edit record, nine remained unresolved and one was empty. No checked result contained the full digest of its candidate file. A file history can explain how an artifact was created while leaving its selection for delivery unknown.
+The distinction between an available file and an identifiable delivery became apparent when we compared session results with file histories. The results retained 190 replies in full and 63 as leading excerpts. One session ended in a client error. Of the 808 candidate files, 623 had a final whole write on record and 175 had an edit record, with nine unresolved and one empty. None of the results we examined contained the full digest of the corresponding file. We could often trace how its contents arose without establishing whether those contents had been selected for delivery.
 
 \paragraph{Applying the pilot admission rule.}
-The ten pilot findings yielded 12 reference plans because two reports each alleged an additional financial consequence. The reviewer judged the proposed scope and observations adequate for planning in all 12 cases. Eight had at least partial support for a rule in the pinned documentation. Four had context only.
+Two of the ten pilot findings alleged an additional financial consequence, giving rise to 12 reference plans. The reviewer judged the scope and proposed observations adequate for planning in all 12 cases. For eight claims the documentation at the designated revision supported at least part of the applicable rule. For four it provided only contextual information.
 
-Four pilot findings, covering five claims, had 13 linked sessions. The three whole reads and 42 eligible partial reads of the cited files all distinguished the requested version among the three sources. These four findings also account for 42 nonempty candidate files. We could trace a final write or edit for 41. The other six findings, covering seven claims, lacked linked sessions.
+The availability of session evidence differed sharply within the pilot. Four findings, representing five claims, accounted for all 13 linked sessions. Each of the three whole reads and 42 eligible partial reads distinguished the requested version among the three sources. These four findings also accounted for 42 nonempty candidate files, of which 41 could be traced to a final write or edit. The other six findings, representing seven claims, lacked linked sessions.
 
-In both groups, the same gap prevented assessment. No record established which candidate version the agent delivered under the original selection rule. The execution conditions and independent outcomes also remained unresolved. All 12 claims therefore remain unassessed. The number of historical assignments is unknown. Neither the 42 files nor the 12 plans supply a denominator for a delivery or contradiction rate.
+Despite this variation, both groups reached the same limit of inference. Across all 12 claims, we found no record identifying the version delivered under the original selection rule. Execution conditions and independent outcomes also remained unresolved. All 12 claims therefore remained unassessed. Since the number of historical assignments is unknown, neither the 42 files nor the 12 plans supply a denominator for a delivery or contradiction rate.
